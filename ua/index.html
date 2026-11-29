@@ -197,6 +197,14 @@
             
 <!-- Hero Section Start -->
 <section class="hero-section rel z-1 bg-butter">
+	<!-- Background video: right half on desktop, full width under the text on smaller screens.
+	     Kept outside the WOW-animated row so it is never hidden waiting for the animation script. -->
+	<div class="hero-video-wrap" aria-hidden="true">
+		<video class="hero-video" autoplay muted loop playsinline preload="auto"
+			poster="/ulstudio/assets/images/hero/hero-video-poster.jpg">
+			<source src="/ulstudio/assets/videos/hero_video.mp4" type="video/mp4">
+		</video>
+	</div>
 	<div class="row align-items-stretch wow fadeInLeft delay-0-2s">
 		<div class="col-lg-1"></div>
 		<div class="col-lg-5 col-md-12 col-sm-12 px-5">
@@ -227,16 +235,59 @@
 				<a href="https://iurii-corner.planway.com/" class="theme-btn style-two">Записатися<i class="fas fa-long-arrow-alt-right"></i></a>
 			</div>
 		</div>
-		<video autoplay muted loop playsinline class="hero-video" style="height:1000px; width: 50%">
-			<source src="/ulstudio/assets/videos/hero_video.mp4" type="video/mp4">
-			<div class="col-lg-6 col-md-12 col-sm-12 wow fadeInRight delay-0-2s" 
-				style=" background-image: url(/ulstudio/assets/images/hero/hero-right.jpg);
-				background-repeat:no-repeat; background-position:center"></div>
-		</video>
-		
 	</div>
 </section>
+<script>
+	// Keep the background video playing. Browsers may refuse autoplay, pause it (power saving,
+	// scrolled away, tab switch) or stall while buffering; it has no controls, so any pause is
+	// unintended and we resume it. The poster stays up if playing is not allowed at all.
+	(function () {
+		var v = document.querySelector('.hero-video');
+		if (!v) return;
+		var onScreen = true, stallTimer = null;
+		var play = function () {
+			if (document.hidden || !onScreen) return;
+			var p = v.play(); if (p && p.catch) p.catch(function () {});
+		};
+		v.addEventListener('canplay', play);
+		v.addEventListener('pause', function () { setTimeout(play, 300); });
+		// some browsers ignore `loop` on certain files: restart by hand
+		v.addEventListener('ended', function () { v.currentTime = 0; play(); });
+		// stuck buffering for a while: nudge it forward a little and retry
+		v.addEventListener('waiting', function () {
+			clearTimeout(stallTimer);
+			stallTimer = setTimeout(function () {
+				if (v.readyState < 3) { try { v.currentTime = v.currentTime + 0.1; } catch (e) {} play(); }
+			}, 1500);
+		});
+		v.addEventListener('playing', function () { clearTimeout(stallTimer); });
+		// network/read error (flaky connection, or the local dev server's broken range replies):
+		// reload the file and continue from the same spot, a few times at most
+		var retries = 0;
+		v.addEventListener('error', function () {
+			if (retries++ >= 5) return;
+			var t = v.currentTime || 0;
+			setTimeout(function () {
+				v.addEventListener('loadedmetadata', function once() {
+					v.removeEventListener('loadedmetadata', once);
+					try { v.currentTime = t; } catch (e) {}
+					play();
+				});
+				v.load();
+			}, 500 * retries);
+		});
+		v.addEventListener('timeupdate', function () { if (v.currentTime > 2) retries = 0; });
+		document.addEventListener('visibilitychange', play);
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				onScreen = entries[0].isIntersecting; play();
+			}).observe(v);
+		}
+		play();
+	})();
+</script>
 <!-- Hero Section End -->
+
 <style>.marquee-wrapper {
   overflow: hidden;
   width: 100%;
