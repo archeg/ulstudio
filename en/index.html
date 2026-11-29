@@ -288,462 +288,141 @@
 </script>
 <!-- Hero Section End -->
 
-<style>.marquee-wrapper {
+<style>
+.marquee-wrapper {
   overflow: hidden;
   width: 100%;
-  background: #f8f9fa; /* optional */
+  background: #f8f9fa;
+  padding: 28px 0;
 }
-
 .marquee-content {
   display: flex;
-  width: max-content; /* important for continuous scroll */
-  animation: scroll 30s linear infinite;
+  align-items: center;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
 }
-
-.marquee-content:hover {
-  animation-play-state: paused;
+.marquee-content:hover { animation-play-state: paused; }
+.marquee-logo {
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  margin: 0 45px;
+  opacity: .85;
 }
-
-.marquee-icon {
-  height: 50px;        /* adjust size */
-  margin-right: 20px;  /* spacing */
+/* content holds the logo set twice; moving by exactly half makes the loop seamless */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
-
-@keyframes scroll {
-  0%   { transform: translateX(0%); }
-  100% { transform: translateX(-30%); } /* move by 1 set of icons */
-}
-
+@media (prefers-reduced-motion: reduce) { .marquee-content { animation: none; } }
 </style>
-<div style="height: 2rem">
-
-</div>
+<div style="height: 2rem"></div>
 <div class="marquee-wrapper">
   <div class="marquee-content">
     
-      <!-- repeat 3 times for seamless loop -->
       
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
-      
-      <!-- repeat 3 times for seamless loop -->
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer1.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer2.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-offer3.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-left.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-page-right.jpg" alt="icon" class="marquee-icon">
-      
-        <img src="/ulstudio/assets/images/marquee/about-two-left.jpg" alt="icon" class="marquee-icon">
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px">
+        
+      
+    
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
+        
+      
+        
+          <img src="/ulstudio/assets/images/brands/labiosthetique.svg" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/idhair.png" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/obsessed.png" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/olaplex.svg" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
+        
+          <img src="/ulstudio/assets/images/brands/raywell.svg" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
+        
       
     
   </div>
 </div>
+
 <!-- Category Section Start -->
 <section class="category-section pt-50">
 	
