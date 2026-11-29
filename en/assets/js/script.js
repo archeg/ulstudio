@@ -571,7 +571,9 @@
                 try {
                     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
                     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-                    var type = nav ? nav.type : 'navigate';
+                    // older Safari/iOS (< 15.2) only has the legacy API: 1 = reload, 2 = back/forward
+                    var legacy = performance.navigation ? performance.navigation.type : 0;
+                    var type = nav ? nav.type : (legacy === 1 ? 'reload' : legacy === 2 ? 'back_forward' : 'navigate');
                     if (type === 'reload') return true;
                     if (type === 'back_forward') return false;
                     var root = location.origin + ($p.attr('data-root') || '/');
