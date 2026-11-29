@@ -560,9 +560,47 @@
     $(window).on('load', function () {
 
         // 27. Preloader
+        // When someone arrives at the site (new visit, typed/pasted address, link from elsewhere) or
+        // reloads, keep the loading screen until its animation has finished. When moving around inside
+        // the site (link clicks, back/forward), hide it as fast as before.
         function handlePreloader() {
-            if ($('.preloader').length) {
-                $('.preloader').delay(200).fadeOut(500);
+            var $p = $('.preloader');
+            if (!$p.length) return;
+            var INTRO_MS = 3450;   // the drawing has played and is fading out (its loop is 3.8 s)
+            var showFull = (function () {
+                try {
+                    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+                    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                    var type = nav ? nav.type : 'navigate';
+                    if (type === 'reload') return true;
+                    if (type === 'back_forward') return false;
+                    var root = location.origin + ($p.attr('data-root') || '/');
+                    var ref = document.referrer || '';
+                    return ref.indexOf(root) !== 0;          // not coming from one of our own pages
+                } catch (e) { return false; }
+            })();
+            var done = function () { $p.attr('data-hidden-at', Math.round(performance.now())); };
+            $p.attr('data-mode', showFull ? 'full' : 'fast');      // handy when debugging
+            if (!showFull) {
+                $p.delay(200).fadeOut(500, done);
+                return;
+            }
+            var holdUntilDone = function () {
+                // the animation only runs while the tab is visible: count from where it really is
+                var art = document.querySelector('.preloader .pl-all');
+                var anim = art && art.getAnimations ? art.getAnimations()[0] : null;
+                var elapsed = anim && anim.currentTime != null ? anim.currentTime : performance.now();
+                setTimeout(function () { $p.fadeOut(500, done); }, Math.max(0, INTRO_MS - elapsed));
+            };
+            if (document.hidden) {
+                // opened in a background tab: wait until the visitor actually looks at it
+                document.addEventListener('visibilitychange', function onVisible() {
+                    if (document.hidden) return;
+                    document.removeEventListener('visibilitychange', onVisible);
+                    holdUntilDone();
+                });
+            } else {
+                holdUntilDone();
             }
         }
         handlePreloader();
