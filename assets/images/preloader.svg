@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 210" width="230" height="210">
+  <title>U.L.Studio</title>
+  <style>
+    .hair { fill: #2f2f2f; }
+    .gap { fill: #fff; }
+    .sc { fill: #8f88ad; }
+    .ring { fill: none; stroke: #8f88ad; stroke-width: 3.4; stroke-linecap: round; }
+    .bit { fill: none; stroke: #2f2f2f; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+
+    /* scissors glide gently along the hair ends */
+    .scissors { animation: glide 2.4s ease-in-out infinite; transform-box: view-box; }
+    /* the two halves open and close around the pivot: two snips per glide */
+    .half-a, .half-b { transform-box: view-box; transform-origin: 192px 168px; }
+    .half-a { animation: snip-a 1.2s ease-in-out infinite; }
+    .half-b { animation: snip-b 1.2s ease-in-out infinite; }
+    /* clippings fall right after each snip */
+    .bit { animation: fall 1.2s ease-in infinite; transform-box: view-box; }
+    .bit2 { animation-delay: .08s; }
+    .bit3 { animation-delay: .16s; }
+    /* the hair sways very slightly, as if moving */
+    .locks { animation: sway 2.4s ease-in-out infinite; transform-box: view-box; transform-origin: 120px 40px; }
+
+    @keyframes glide { 0%,100% { transform: translate(0,-4px); } 50% { transform: translate(-3px,4px); } }
+    @keyframes snip-a { 0%,100% { transform: rotate(-17deg); } 38%,50% { transform: rotate(0deg); } }
+    @keyframes snip-b { 0%,100% { transform: rotate(17deg); }  38%,50% { transform: rotate(0deg); } }
+    @keyframes fall {
+      0%, 40% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      48% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-8px, 30px) rotate(-50deg); }
+    }
+    @keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-1.4deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <g class="locks">
+    <!-- head in profile (facing left) with long flowing hair; the ends sweep into curled points -->
+    <path class="hair" d="
+      M 88,40
+      C 82,48 79,56 79,64
+      C 79,72 74,78 68,86
+      L 63,93
+      C 65,96 68,97 69,99
+      C 67,102 67,104 69,106
+      C 67,108 67,110 69,112
+      C 69,117 71,121 75,123
+      C 77,131 79,141 79,153
+      L 99,153
+      C 104,150 109,161 113,178
+      C 114,166 117,157 122,152
+      C 125,162 128,171 133,181
+      C 134,169 137,160 142,154
+      C 146,164 150,171 157,178
+      C 157,167 159,159 164,153
+      C 168,161 172,166 179,169
+      C 173,150 171,128 170,104
+      C 172,60 156,28 126,22
+      C 109,19 95,28 88,40 Z" />
+    <!-- tapered white gaps between the locks: thick in the middle, pointed at both ends -->
+    <path class="gap" d="M 92,42 C 104,58 108,86 101,110 C 98,122 98,132 101,144 C 95,133 94,121 97,109 C 102,86 100,60 92,42 Z" />
+    <path class="gap" d="M 104,30 C 129,46 139,82 133,121 C 131,137 131,149 134,163 C 127,150 126,137 128,121 C 134,84 126,50 104,30 Z" />
+    <path class="gap" d="M 122,25 C 149,43 159,83 153,124 C 151,139 152,151 156,165 C 148,153 147,139 149,124 C 154,86 145,48 122,25 Z" />
+    <path class="gap" d="M 113,60 C 123,84 123,112 116,141 C 114,126 115,112 117,99 C 119,85 118,72 113,60 Z" />
+    <path class="gap" d="M 141,46 C 151,64 152,90 147,113 C 146,98 146,86 145,76 C 144,65 143,55 141,46 Z" />
+  </g>
+
+  <!-- falling clippings -->
+  <path class="bit bit1" d="M 160,176 q 3,5 1,10" />
+  <path class="bit bit2" d="M 168,173 q -3,5 0,9" />
+  <path class="bit bit3" d="M 153,179 q 2,4 0,8" />
+
+  <!-- scissors: blades point left at the hair ends, pivot at (192,168) -->
+  <g class="scissors">
+    <g class="half-a">
+      <path class="sc" d="M 193,165.5 L 155,161.5 Q 152,163.2 155,165.2 L 193,171 Z" />
+      <path class="ring" d="M 194,169 L 202,174" />
+      <circle class="ring" cx="209" cy="179" r="7.5" />
+    </g>
+    <g class="half-b">
+      <path class="sc" d="M 193,170.5 L 155,174.5 Q 152,172.8 155,170.8 L 193,165 Z" />
+      <path class="ring" d="M 194,167 L 202,162" />
+      <circle class="ring" cx="209" cy="157" r="7.5" />
+    </g>
+    <circle cx="192" cy="168" r="2.7" fill="#fff" stroke="#8f88ad" stroke-width="1.6" />
+  </g>
+</svg>
