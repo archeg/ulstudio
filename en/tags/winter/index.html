@@ -1,22 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+    <meta name="ul-build" content="1795988413">
     <!--====== Required meta tags ======-->
     <meta charset="utf-8" />
     <meta name="description" content="" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <script>
+      /* Stale-page check. GitHub Pages lets browsers keep pages for 10 minutes, so right after a publish a
+         returning visitor can get an old copy from their cache. If this page did not come over the network,
+         ask the server for the current version (build number in <meta name="ul-build">) and reload once if
+         it is newer. Asset links carry content fingerprints (_plugins/asset_versions.rb). */
+      (function () {
+        try {
+          var me = document.querySelector('meta[name="ul-build"]');
+          if (!me || !window.fetch || !window.sessionStorage) return;
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.transferSize > 0) return;              // fetched from the server just now: fresh
+          fetch(location.href, { cache: 'reload', credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (t) {
+              var m = t.match(/name="ul-build" content="(\d+)"/);
+              if (!m || m[1] === me.content) return;
+              var key = 'ul-build-reload:' + location.pathname + ':' + m[1];
+              if (sessionStorage.getItem(key)) return;          // reload at most once per new build
+              sessionStorage.setItem(key, '1');
+              location.reload();
+            }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
     <title>winter</title>
-    <link rel="shortcut icon" href="/ulstudio/assets/images/favicon.png" type="image/x-icon"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/flaticon.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/font-awesome-5.9.0.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/flag-icons.min.css">
-    <link rel="stylesheet" href="/ulstudio/assets/css/bootstrap-4.5.3.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/magnific-popup.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/nice-select.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/animate.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/slick.min.css"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1795982275"/>
+    <link rel="shortcut icon" href="/ulstudio/assets/images/favicon.png?v=8068c25f75" type="image/x-icon"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/flaticon.min.css?v=499a1a99c4"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/font-awesome-5.9.0.min.css?v=1e6d42430c"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/flag-icons.min.css?v=b210806983">
+    <link rel="stylesheet" href="/ulstudio/assets/css/bootstrap-4.5.3.min.css?v=a49dfa6fd2"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/magnific-popup.min.css?v=582a34bbd6"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/nice-select.min.css?v=fa2f2a8532"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/animate.min.css?v=dd5c1b7310"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/slick.min.css?v=3f76335506"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1795988413"/>
 </head>
     <body class="home-one">
         <div class="page-wrapper">
@@ -117,7 +142,7 @@
 			>
 				<div class="logo-outer">
 					<div class="logo">
-						<a href="/ulstudio/en/"><img src="/ulstudio/assets/images/logos/logo.png" alt="Logo" title="Logo"/></a>
+						<a href="/ulstudio/en/"><img src="/ulstudio/assets/images/logos/logo.png?v=7d3a381c77" alt="Logo" title="Logo"/></a>
 					</div>
 				</div>
 
@@ -138,7 +163,7 @@
 							</button>
 
 							<div class="mobile-logo p-15 m-auto">
-								<a href="/ulstudio/en/"><img src="/ulstudio/assets/images/logos/logo.png" alt="Logo" title="Logo"/></a>
+								<a href="/ulstudio/en/"><img src="/ulstudio/assets/images/logos/logo.png?v=7d3a381c77" alt="Logo" title="Logo"/></a>
 							</div>
 						</div>
 
@@ -255,7 +280,7 @@
             <!-- Page Banner Start -->
 
 
-<section class="page-banner text-white py-165 rpy-130" style="background-image: url(/ulstudio/assets/images/banners/page-banner.jpg);">
+<section class="page-banner text-white py-165 rpy-130" style="background-image: url(/ulstudio/assets/images/banners/page-banner.jpg?v=c6ff28d4e2);">
 	<div class="container">
 		<div class="banner-inner ">
 			<span class="bg-text">Archives</span>
@@ -272,7 +297,7 @@
 				
 				   <div class="blog-list-item wow fadeInUp delay-0-2s">
 	<div class="image">
-		<img src="/ulstudio/assets/images/news/blog-list1.jpg" alt="blog">
+		<img src="/ulstudio/assets/images/news/blog-list1.jpg?v=691813afcd" alt="blog">
 	</div>
 	<div class="blog-list-content">
 	   <ul>
@@ -297,7 +322,7 @@
 			<div class="col-lg-4">
 				<div class="blog-sidebar rmt-75">
 	<div class="widget about-widget wow fadeInUp delay-0-2s">
-	   <img src="/ulstudio/assets/images/widgets/about-author.jpg" alt="Author">
+	   <img src="/ulstudio/assets/images/widgets/about-author.jpg?v=0d08aab8cd" alt="Author">
 		<div class="about-widget-content">
 			<h5>Robert Biswas</h5>
 			<p>"On the other hand, we denounce with righteous indignation and dislike men who beguiled"</p>
@@ -316,7 +341,7 @@
 			
 			<div class="widget-post-item">
 				
-				<img src="/ulstudio/assets/images/news/blog-list1.jpg" alt="Recent Post">
+				<img src="/ulstudio/assets/images/news/blog-list1.jpg?v=691813afcd" alt="Recent Post">
 				
 				<div class="widget-post-content">
 					<span class="posted-on"><i class="far fa-calendar-alt"></i> 09 Jul 2022</span>
@@ -327,7 +352,7 @@
 			
 			<div class="widget-post-item">
 				
-				<img src="/ulstudio/assets/images/news/blog-list2.jpg" alt="Recent Post">
+				<img src="/ulstudio/assets/images/news/blog-list2.jpg?v=b5aa5e2fd8" alt="Recent Post">
 				
 				<div class="widget-post-content">
 					<span class="posted-on"><i class="far fa-calendar-alt"></i> 09 Jul 2022</span>
@@ -338,7 +363,7 @@
 			
 			<div class="widget-post-item">
 				
-				<img src="/ulstudio/assets/images/news/blog-list4.jpg" alt="Recent Post">
+				<img src="/ulstudio/assets/images/news/blog-list4.jpg?v=f5a2485f4e" alt="Recent Post">
 				
 				<div class="widget-post-content">
 					<span class="posted-on"><i class="far fa-calendar-alt"></i> 09 Jul 2022</span>
@@ -354,28 +379,28 @@
 		<h5 class="widget-title">Photo Gallery</h5>
 		<div class="gallery-widget-wrap">
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery1.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery1.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery1.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery1.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery2.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery2.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery2.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery2.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery3.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery3.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery3.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery3.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery4.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery4.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery4.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery4.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery5.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery5.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery5.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery5.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 			<div class="widget-gallery-item">
-				<img src="/ulstudio/assets/images/widgets/gallery6.jpg" alt="Gallery">
-				<a href="/ulstudio/assets/images/widgets/gallery6.jpg"><i class="fab fa-instagram"></i></a>
+				<img src="/ulstudio/assets/images/widgets/gallery6.jpg?v=d595ff54d3" alt="Gallery">
+				<a href="/ulstudio/assets/images/widgets/gallery6.jpg?v=d595ff54d3"><i class="fab fa-instagram"></i></a>
 			</div>
 		</div>
    </div>
@@ -526,27 +551,27 @@
             <span class="fa fa-angle-up"></span>
         </button>
 
-        <script src="/ulstudio/assets/js/jquery-3.6.0.min.js"></script>
+        <script src="/ulstudio/assets/js/jquery-3.6.0.min.js?v=3e4bb227fb"></script>
 <!--====== Bootstrap ======-->
-<script src="/ulstudio/assets/js/bootstrap.min.js"></script>
+<script src="/ulstudio/assets/js/bootstrap.min.js?v=198502a914"></script>
 <!--====== Appear Js ======-->
-<script src="/ulstudio/assets/js/appear.min.js"></script>
+<script src="/ulstudio/assets/js/appear.min.js?v=2876a35591"></script>
 <!--====== Slick ======-->
-<script src="/ulstudio/assets/js/slick.min.js"></script>
+<script src="/ulstudio/assets/js/slick.min.js?v=777da4aaf5"></script>
 <!--====== Magnific Popup ======-->
-<script src="/ulstudio/assets/js/jquery.magnific-popup.min.js"></script>
+<script src="/ulstudio/assets/js/jquery.magnific-popup.min.js?v=b37d7edf99"></script>
 <!--====== Nice Select ======-->
-<script src="/ulstudio/assets/js/jquery.nice-select.min.js"></script>
+<script src="/ulstudio/assets/js/jquery.nice-select.min.js?v=4e2def5093"></script>
 <!--====== Image Loader ======-->
-<script src="/ulstudio/assets/js/imagesloaded.pkgd.min.js"></script>
+<script src="/ulstudio/assets/js/imagesloaded.pkgd.min.js?v=171ad1299a"></script>
 <!--====== Skill bar ======-->
-<script src="/ulstudio/assets/js/skill.bars.jquery.min.js"></script>
+<script src="/ulstudio/assets/js/skill.bars.jquery.min.js?v=8b8030ab2f"></script>
 <!--====== Isotope ======-->
-<script src="/ulstudio/assets/js/isotope.pkgd.min.js"></script>
+<script src="/ulstudio/assets/js/isotope.pkgd.min.js?v=5fb7c19c9c"></script>
 <!--  WOW Animation -->
-<script src="/ulstudio/assets/js/wow.min.js"></script>
+<script src="/ulstudio/assets/js/wow.min.js?v=11ac4d7173"></script>
 <!-- Custom script -->
-<script src="/ulstudio/assets/js/script.js?v=1795982275"></script>
+<script src="/ulstudio/assets/js/script.js?v=7b30756c90"></script>
 
     </body>
 </html>

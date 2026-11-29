@@ -6,3 +6,6 @@ Add a line for every stock photo you add (see CLAUDE.md).
 | File | What | Author | Source | Licence | Added |
 |---|---|---|---|---|---|
 | `booking/contact-phone.jpg` | Cream rotary telephone on a grey wall (home page, next to "Kontakt os") | Yuliya Valentin | https://unsplash.com/photos/uugVKMx34Js | [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required | 2026-11-29 |
+| `banners/team-banner.jpg` | Woman hairdresser pinning an updo (Team page banner) | Engin Akyurt | https://unsplash.com/photos/35NAaB_Nmx8 | [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required | 2026-11-29 |
+| `banners/services-banner.jpg` | Stylist washing a client's hair at the basin (Behandlinger page banner) | Lindsay Cash | https://unsplash.com/photos/Md_DhaFsnCQ | [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required | 2026-11-29 |
+| `banners/products-banner.jpg` | White hair-care bottles beside an aloe plant (Produkter page banner) | Taylor Beach | https://unsplash.com/photos/kwu9Ny5dKOE | [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required | 2026-11-29 |
