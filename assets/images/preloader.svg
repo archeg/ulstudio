@@ -1,85 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 210" width="230" height="210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
   <title>U.L.Studio</title>
+  <!-- Loading animation (3.6 s loop): a line drawing of a woman's profile draws itself,
+       lavender scissors glide in and snip the hair ends twice, the cut tips drift away,
+       then everything fades and starts again. Hand-drawn for U.L.Studio. -->
   <style>
-    .hair { fill: #2f2f2f; }
-    .gap { fill: #fff; }
+    .line { fill: none; stroke: #3b3b3b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 1 2; stroke-dashoffset: 1.15; }
+    .thin { stroke-width: 1.6; }
+    .blush { fill: #f6e6e1; transform-box: fill-box; transform-origin: center; animation: blush 3.6s ease-out infinite; }
+    .all { animation: fade 3.6s ease-in-out infinite; }
+
+    .face  { animation: draw-face 3.6s ease-in-out infinite; }
+    .eye   { animation: draw-eye 3.6s ease-out infinite; }
+    .s1 { animation: draw-s1 3.6s ease-in-out infinite; }
+    .s2 { animation: draw-s2 3.6s ease-in-out infinite; }
+    .s3 { animation: draw-s3 3.6s ease-in-out infinite; }
+    .s4 { animation: draw-s4 3.6s ease-in-out infinite; }
+    /* hair tips below the cut line: drawn with their lock, then cut and drifting away */
+    .tip { transform-box: fill-box; transform-origin: 0 0; }
+    .t1 { animation: draw-t1 3.6s linear infinite, fall-1 3.6s infinite; }
+    .t3 { animation: draw-t3 3.6s linear infinite, fall-1 3.6s infinite; }
+    .t2 { animation: draw-t2 3.6s linear infinite, fall-2 3.6s infinite; }
+    .t4 { animation: draw-t4 3.6s linear infinite, fall-2 3.6s infinite; }
+
     .sc { fill: #8f88ad; }
-    .ring { fill: none; stroke: #8f88ad; stroke-width: 3.4; stroke-linecap: round; }
-    .bit { fill: none; stroke: #2f2f2f; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+    .ring { fill: none; stroke: #8f88ad; stroke-width: 2.6; }
+    .scissors { animation: scissors 3.6s ease-in-out infinite; }
+    .half-a { animation: snip-a 3.6s infinite; }
+    .half-b { animation: snip-b 3.6s infinite; }
+    .brand { font: 600 10.5px 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 4.2px; fill: #8f88ad;
+             animation: brand 3.6s ease-out infinite; }
 
-    /* scissors glide gently along the hair ends */
-    .scissors { animation: glide 2.4s ease-in-out infinite; transform-box: view-box; }
-    /* the two halves open and close around the pivot: two snips per glide */
-    .half-a, .half-b { transform-box: view-box; transform-origin: 192px 168px; }
-    .half-a { animation: snip-a 1.2s ease-in-out infinite; }
-    .half-b { animation: snip-b 1.2s ease-in-out infinite; }
-    /* clippings fall right after each snip */
-    .bit { animation: fall 1.2s ease-in infinite; transform-box: view-box; }
-    .bit2 { animation-delay: .08s; }
-    .bit3 { animation-delay: .16s; }
-    /* the hair sways very slightly, as if moving */
-    .locks { animation: sway 2.4s ease-in-out infinite; transform-box: view-box; transform-origin: 120px 40px; }
-
-    @keyframes glide { 0%,100% { transform: translate(0,-4px); } 50% { transform: translate(-3px,4px); } }
-    @keyframes snip-a { 0%,100% { transform: rotate(-17deg); } 38%,50% { transform: rotate(0deg); } }
-    @keyframes snip-b { 0%,100% { transform: rotate(17deg); }  38%,50% { transform: rotate(0deg); } }
-    @keyframes fall {
-      0%, 40% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
-      48% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-8px, 30px) rotate(-50deg); }
+    @keyframes fade      { 0%, 82% { opacity: 1; } 94%, 100% { opacity: 0; } }
+    @keyframes blush     { 0% { transform: scale(.6); opacity: 0; } 18%, 100% { transform: scale(1); opacity: 1; } }
+    @keyframes draw-face { 0% { stroke-dashoffset: 1.15; } 26%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-eye  { 0%, 22% { stroke-dashoffset: 1.15; } 30%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-s1   { 0%, 6%  { stroke-dashoffset: 1.15; } 34%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-s2   { 0%, 10% { stroke-dashoffset: 1.15; } 37%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-s3   { 0%, 14% { stroke-dashoffset: 1.15; } 40%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-s4   { 0%, 18% { stroke-dashoffset: 1.15; } 42%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-t1   { 0%, 34% { stroke-dashoffset: 1.15; } 37%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-t2   { 0%, 37% { stroke-dashoffset: 1.15; } 40%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-t3   { 0%, 40% { stroke-dashoffset: 1.15; } 43%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw-t4   { 0%, 42% { stroke-dashoffset: 1.15; } 45%, 100% { stroke-dashoffset: 0; } }
+    /* snip 1 at 47 %, snip 2 at 61 % */
+    @keyframes fall-1 { 0%, 47% { transform: translate(0,0) rotate(0); opacity: 1; animation-timing-function: ease-in; }
+                        70%, 100% { transform: translate(-3px, 30px) rotate(-38deg); opacity: 0; } }
+    @keyframes fall-2 { 0%, 61% { transform: translate(0,0) rotate(0); opacity: 1; animation-timing-function: ease-in; }
+                        84%, 100% { transform: translate(-5px, 28px) rotate(34deg); opacity: 0; } }
+    /* scissors glide in, snip at the right-hand ends, move left, snip again */
+    @keyframes scissors {
+      0%, 36% { transform: translate(28px, -10px); opacity: 0; }
+      44%     { transform: translate(0, 0); opacity: 1; }
+      52%     { transform: translate(0, 0); }
+      58%, 100% { transform: translate(-30px, 3px); opacity: 1; }
     }
-    @keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-1.4deg); } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    @keyframes snip-a {
+      0%, 44% { transform: rotate(-15deg); } 47% { transform: rotate(1deg); } 53% { transform: rotate(-15deg); }
+      58% { transform: rotate(-15deg); } 61% { transform: rotate(1deg); } 67%, 100% { transform: rotate(-15deg); } }
+    @keyframes snip-b {
+      0%, 44% { transform: rotate(15deg); }  47% { transform: rotate(-1deg); } 53% { transform: rotate(15deg); }
+      58% { transform: rotate(15deg); }  61% { transform: rotate(-1deg); } 67%, 100% { transform: rotate(15deg); } }
+    @keyframes brand { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .line { stroke-dashoffset: 0; }
+    }
   </style>
 
-  <g class="locks">
-    <!-- head in profile (facing left) with long flowing hair; the ends sweep into curled points -->
-    <path class="hair" d="
-      M 88,40
-      C 82,48 79,56 79,64
-      C 79,72 74,78 68,86
-      L 63,93
-      C 65,96 68,97 69,99
-      C 67,102 67,104 69,106
-      C 67,108 67,110 69,112
-      C 69,117 71,121 75,123
-      C 77,131 79,141 79,153
-      L 99,153
-      C 104,150 109,161 113,178
-      C 114,166 117,157 122,152
-      C 125,162 128,171 133,181
-      C 134,169 137,160 142,154
-      C 146,164 150,171 157,178
-      C 157,167 159,159 164,153
-      C 168,161 172,166 179,169
-      C 173,150 171,128 170,104
-      C 172,60 156,28 126,22
-      C 109,19 95,28 88,40 Z" />
-    <!-- tapered white gaps between the locks: thick in the middle, pointed at both ends -->
-    <path class="gap" d="M 92,42 C 104,58 108,86 101,110 C 98,122 98,132 101,144 C 95,133 94,121 97,109 C 102,86 100,60 92,42 Z" />
-    <path class="gap" d="M 104,30 C 129,46 139,82 133,121 C 131,137 131,149 134,163 C 127,150 126,137 128,121 C 134,84 126,50 104,30 Z" />
-    <path class="gap" d="M 122,25 C 149,43 159,83 153,124 C 151,139 152,151 156,165 C 148,153 147,139 149,124 C 154,86 145,48 122,25 Z" />
-    <path class="gap" d="M 113,60 C 123,84 123,112 116,141 C 114,126 115,112 117,99 C 119,85 118,72 113,60 Z" />
-    <path class="gap" d="M 141,46 C 151,64 152,90 147,113 C 146,98 146,86 145,76 C 144,65 143,55 141,46 Z" />
-  </g>
+  <g class="all">
+    <circle class="blush" cx="132" cy="112" r="80" />
 
-  <!-- falling clippings -->
-  <path class="bit bit1" d="M 160,176 q 3,5 1,10" />
-  <path class="bit bit2" d="M 168,173 q -3,5 0,9" />
-  <path class="bit bit3" d="M 153,179 q 2,4 0,8" />
+    <!-- profile, facing left -->
+    <path class="line face" pathLength="1" d="
+      M 108,48 C 99,55 93,65 92,76 C 91,82 89,88 85,93 C 83,96 80,99 80,101
+      C 81,103 85,104 88,104 C 88,106 87,108 85,111 C 87,112 89,113 89,114
+      C 88,116 86,117 86,118 C 88,120 90,121 90,123 C 89,127 89,131 93,135
+      C 96,138 99,139 101,141 C 103,152 103,164 102,176" />
+    <!-- closed eye with lashes -->
+    <path class="line thin eye" pathLength="1" d="M 95,86 C 98,89 102,89 105,87 M 97,88.5 L 95.5,91 M 100.5,89.3 L 100,92 M 103.5,88.6 L 104.5,91" />
 
-  <!-- scissors: blades point left at the hair ends, pivot at (192,168) -->
-  <g class="scissors">
-    <g class="half-a">
-      <path class="sc" d="M 193,165.5 L 155,161.5 Q 152,163.2 155,165.2 L 193,171 Z" />
-      <path class="ring" d="M 194,169 L 202,174" />
-      <circle class="ring" cx="209" cy="179" r="7.5" />
+    <!-- flowing locks, all ending on the cut line around y 170 -->
+    <path class="line s1" pathLength="1" d="M 108,48 C 118,30 150,22 168,42 C 184,60 182,90 176,114 C 171,136 172,154 178,170" />
+    <path class="line s2" pathLength="1" d="M 111,53 C 132,48 147,64 145,92 C 143,118 136,140 146,170" />
+    <path class="line s3" pathLength="1" d="M 124,36 C 150,38 166,64 161,96 C 157,122 156,148 166,170" />
+    <path class="line s4" pathLength="1" d="M 117,74 C 128,90 129,112 122,134 C 118,148 121,160 130,170" />
+
+    <!-- the tips that get cut -->
+    <path class="line tip t1" pathLength="1" d="M 178,170 C 180,176 183,180 188,183" />
+    <path class="line tip t3" pathLength="1" d="M 166,170 C 168,175 171,179 176,182" />
+    <path class="line tip t2" pathLength="1" d="M 146,170 C 148,176 151,180 156,183" />
+    <path class="line tip t4" pathLength="1" d="M 130,170 C 133,175 137,179 142,181" />
+
+    <!-- scissors: pivot at local (0,0), blades pointing left along the cut line -->
+    <g transform="translate(204 171) rotate(-4)">
+      <g class="scissors">
+        <g class="half-a">
+          <path class="sc" d="M 0,-1.6 C -14,-4.2 -32,-4.6 -46,-1.3 C -32,-0.6 -14,0.6 0,2.6 Z" />
+          <path class="ring" d="M 1,2 L 8,6.5" />
+          <ellipse class="ring" cx="14.5" cy="9" rx="7" ry="5.6" />
+        </g>
+        <g class="half-b">
+          <path class="sc" d="M 0,1.6 C -14,4.2 -32,4.6 -46,1.3 C -32,0.6 -14,-0.6 0,-2.6 Z" />
+          <path class="ring" d="M 1,-2 L 8,-6" />
+          <ellipse class="ring" cx="13.5" cy="-8" rx="6.2" ry="5" />
+        </g>
+        <circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#8f88ad" stroke-width="1.4" />
+      </g>
     </g>
-    <g class="half-b">
-      <path class="sc" d="M 193,170.5 L 155,174.5 Q 152,172.8 155,170.8 L 193,165 Z" />
-      <path class="ring" d="M 194,167 L 202,162" />
-      <circle class="ring" cx="209" cy="157" r="7.5" />
-    </g>
-    <circle cx="192" cy="168" r="2.7" fill="#fff" stroke="#8f88ad" stroke-width="1.6" />
+
+    <text class="brand" x="132" y="222" text-anchor="middle">U.L.STUDIO</text>
   </g>
 </svg>
