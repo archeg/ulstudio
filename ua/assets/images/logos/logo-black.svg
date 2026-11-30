@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90" shape-rendering="geometricPrecision">
+  <!-- U.L.Studio logo, black line version, redrawn from logo.png (the original white-on-purple logo, kept for going back).
+       Monoline geometric drawing. Straight lines sit on the pixel grid (1.75/1.6 px lines on half-pixel centres, 2 px lines on whole pixels) so they render evenly at the 90px header size. -->
+  <title>U.L.Studio</title>
+  <g fill="none" stroke="#242424" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="1.75">
+      <!-- frame, open at the top where the monogram passes through -->
+      <path d="M24,1.5 H1.5 V88.5 H88.5 V1.5 H60" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <!-- L: tall stem from the top edge, short foot on the baseline -->
+      <path d="M32,0.9 V55 H42" stroke-width="2"/>
+      <!-- u: right stem rises into the diagonal stroke -->
+      <!-- the diagonal is drawn a little heavier: angled lines look thinner and more stepped on screen -->
+      <path d="M51.4,0.9 L28,40" stroke-width="2.4"/>
+      <path d="M28,40 V49.5 A5.5,5.5 0 0 1 17,49.5 V40" stroke-width="2"/>
+    </g>
+    <g stroke-width="1.6">
+      <!-- studio: x-height 66, baseline 76.5 -->
+      <path d="M22.9,67 A3.55,2.62 0 1 0 20.2,71.25 A3.55,2.62 0 1 1 17.5,75.5"/>
+      <path d="M27.5,61.5 V76.5 M25.2,66.5 H29.8"/>
+      <path d="M32.5,66.5 V72 A4.5,4.5 0 0 0 41.5,72 M41.5,66.5 V76.5"/>
+      <circle cx="50.25" cy="71.4" r="5.1"/>
+      <path d="M55.5,61.5 V76.5"/>
+      <path d="M59.5,66.5 V76.5"/>
+      <circle cx="68" cy="71.4" r="5.1"/>
+    </g>
+  </g>
+  <circle cx="59.5" cy="62.6" r="1.05" fill="#242424"/>
+</svg>

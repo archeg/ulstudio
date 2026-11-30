@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ua">
     <head>
-    <meta name="ul-build" content="1795988703">
+    <meta name="ul-build" content="1796019237">
     <!--====== Required meta tags ======-->
     <meta charset="utf-8" />
     <meta name="description" content="" />
@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="/ulstudio/assets/css/nice-select.min.css?v=fa2f2a8532"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/animate.min.css?v=dd5c1b7310"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/slick.min.css?v=3f76335506"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1795988703"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1796019237"/>
 </head>
     <body class="home-one">
         <div class="page-wrapper">
@@ -142,7 +142,7 @@
 			>
 				<div class="logo-outer">
 					<div class="logo">
-						<a href="/ulstudio/ua/"><img src="/ulstudio/assets/images/logos/logo.png?v=7d3a381c77" alt="Logo" title="Logo"/></a>
+						<a href="/ulstudio/ua/"><img src="/ulstudio/assets/images/logos/logo-black.svg?v=eea20dfeb9" alt="Logo" title="Logo"/></a>
 					</div>
 				</div>
 
@@ -163,7 +163,7 @@
 							</button>
 
 							<div class="mobile-logo p-15 m-auto">
-								<a href="/ulstudio/ua/"><img src="/ulstudio/assets/images/logos/logo.png?v=7d3a381c77" alt="Logo" title="Logo"/></a>
+								<a href="/ulstudio/ua/"><img src="/ulstudio/assets/images/logos/logo-black.svg?v=eea20dfeb9" alt="Logo" title="Logo"/></a>
 							</div>
 						</div>
 
@@ -238,39 +238,58 @@
 
 		<!--Appointment Form-->
 		<div class="appointment-form">
-			<form action="https://formkeep.com/f/22425f4bd9e5"
+			<!-- Sent to the Cloudflare Worker in worker/callback (site.callback_url), which forwards it to Telegram.
+			     assets/js/callback-form.js sends it in the background and shows the result. -->
+			<form class="callback-form"
+				action="https://ulstudio-callback.ulstudio.workers.dev"
 				accept-charset="UTF-8"
-				enctype="multipart/form-data"
-				method="POST">
+				method="POST"
+				data-sending="Надсилаємо…"
+				data-sent="Дякуємо! Ми передзвонимо вам якомога швидше."
+				data-error="Не вдалося надіслати повідомлення. Будь ласка, зателефонуйте нам: +45 20 90 99 22.">
+				<input type="hidden" name="lang" value="ua"/>
+				<!-- honeypot: hidden from people, bots fill it in -->
+				<div class="callback-hp" aria-hidden="true">
+					<input type="text" name="website" tabindex="-1" autocomplete="off"/>
+				</div>
 				<div class="form-group">
 					<input
 						type="text"
-						name="text"
+						name="name"
 						value=""
+						maxlength="80"
+						autocomplete="name"
 						placeholder="Ім’я"
 						required
 					/>
 				</div>
 				<div class="form-group">
 					<input
-						type="number"
-						name="number"
+						type="tel"
+						name="phone"
 						value=""
+						maxlength="30"
+						autocomplete="tel"
+						pattern="[+0-9][0-9 \(\)\.\-]{7,}"
 						placeholder="Телефон"
 						required
 					/>
 				</div>
 				<div class="form-group">
 					<textarea
+						name="message"
+						maxlength="1000"
 						placeholder="Повідомлення"
 						rows="5"
 					></textarea>
 				</div>
+				
 				<div class="form-group">
 					<button type="submit" class="theme-btn">
 						Надіслати
 					</button>
 				</div>
+				<p class="callback-status" role="status" aria-live="polite"></p>
 			</form>
 		</div>
 	</div>
@@ -644,6 +663,9 @@ lacinia in lorem.</li>
 <script src="/ulstudio/assets/js/wow.min.js?v=11ac4d7173"></script>
 <!-- Custom script -->
 <script src="/ulstudio/assets/js/script.js?v=7b30756c90"></script>
+<!-- "Ring mig op" form -> Telegram (worker/callback) -->
+<script src="/ulstudio/assets/js/callback-form.js?v=77f8620b36"></script>
+
 
     </body>
 </html>
