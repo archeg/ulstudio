@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="dk">
     <head>
-    <meta name="ul-build" content="1796317542">
+    <meta name="ul-build" content="1796318315">
     <!-- deploy check 2026-12-03 -->
     <!--====== Required meta tags ======-->
     <meta charset="utf-8" />
@@ -47,7 +47,7 @@
     <link rel="stylesheet" href="/ulstudio/assets/css/nice-select.min.css?v=fa2f2a8532"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/animate.min.css?v=dd5c1b7310"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/slick.min.css?v=3f76335506"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1796317542"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1796318315"/>
 </head>
     <body class="home-one">
         <div class="page-wrapper">
@@ -412,18 +412,13 @@
   background: #f8f9fa;
   padding: 28px 0;
 }
-/* Two identical groups side by side, each moving by its own width: the loop is seamless and each
-   moving layer stays small (one giant ~11,000 px layer did not animate on iPhone Safari). */
+/* Two identical groups side by side; the script below moves both left and wraps around by one
+   group width, so the loop is seamless. It is moved from script, not a CSS animation: iPad/iPhone
+   Safari left parts of a CSS-animated strip blank (logos vanished on the left). */
 .marquee-group {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  animation: marquee-scroll 20s linear infinite;
-  will-change: transform;
-}
-/* Pause on hover only with a real mouse; on phones a tap would otherwise leave it paused. */
-@media (hover: hover) and (pointer: fine) {
-  .marquee-wrapper:hover .marquee-group { animation-play-state: paused; }
 }
 .marquee-logo {
   width: auto;
@@ -432,11 +427,6 @@
   margin: 0 45px;
   opacity: .85;
 }
-@keyframes marquee-scroll {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-100%, 0, 0); }
-}
-@media (prefers-reduced-motion: reduce) { .marquee-group { animation: none; } }
 </style>
 <div style="height: 2rem"></div>
 <div class="marquee-wrapper">
@@ -508,6 +498,39 @@
   </div>
   
 </div>
+<script>
+(function () {
+  var wrap = document.querySelector('.marquee-wrapper');
+  if (!wrap || !window.requestAnimationFrame) return;
+  // People who ask their device for less motion get a still strip.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = wrap.querySelectorAll('.marquee-group');
+  var speed = 136;           // pixels per second (same speed as before)
+  var x = 0, last = null, paused = false, visible = true;
+  // Pause on hover only with a real mouse (a tap on a phone would leave it paused).
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    wrap.addEventListener('mouseenter', function () { paused = true; });
+    wrap.addEventListener('mouseleave', function () { paused = false; });
+  }
+  // Don't spend battery while the strip is scrolled out of view.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
+  }
+  function step(now) {
+    if (last !== null && !paused && visible) {
+      var width = groups[0].offsetWidth;
+      x -= speed * Math.min(now - last, 100) / 1000;
+      if (width > 0 && x <= -width) x += width;
+      for (var i = 0; i < groups.length; i++) {
+        groups[i].style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+      }
+    }
+    last = now;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
 
 <!-- Category Section Start -->
 <section class="category-section pt-50">
