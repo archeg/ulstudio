@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-10 -10 110 110">
+  <!-- Site icon (browser tab, Google search results, phone home screen): the U.L.Studio logo (logos/logo-black.svg)
+       with thicker lines so it stays readable at 48 px, on the salon's blush colour. PNG copies: icon-48/192/512, apple-touch-icon. -->
+  <title>U.L.Studio</title>
+  <rect x="-10" y="-10" width="110" height="110" fill="#F6E9E4"/>
+  <g fill="none" stroke="#242424" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24,1.5 H1.5 V88.5 H88.5 V1.5 H60" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M32,0.9 V55 H42" stroke-width="3.8"/>
+    <path d="M51.4,0.9 L28,40" stroke-width="4.2"/>
+    <path d="M28,40 V49.5 A5.5,5.5 0 0 1 17,49.5 V40" stroke-width="3.8"/>
+    <g stroke-width="2.8">
+      <path d="M22.9,67 A3.55,2.62 0 1 0 20.2,71.25 A3.55,2.62 0 1 1 17.5,75.5"/>
+      <path d="M27.5,61.5 V76.5 M25.2,66.5 H29.8"/>
+      <path d="M32.5,66.5 V72 A4.5,4.5 0 0 0 41.5,72 M41.5,66.5 V76.5"/>
+      <circle cx="50.25" cy="71.4" r="5.1"/>
+      <path d="M55.5,61.5 V76.5"/>
+      <path d="M59.5,66.5 V76.5"/>
+      <circle cx="68" cy="71.4" r="5.1"/>
+    </g>
+  </g>
+  <circle cx="59.5" cy="62.4" r="1.7" fill="#242424"/>
+</svg>
