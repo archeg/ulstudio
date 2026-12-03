@@ -85,6 +85,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ulstudio.dk/prices/"/>
   </url>
   <url>
+    <loc>https://ulstudio.dk/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://ulstudio.dk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ulstudio.dk/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://ulstudio.dk/ua/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ulstudio.dk/privacy/"/>
+  </url>
+  <url>
+    <loc>https://ulstudio.dk/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://ulstudio.dk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ulstudio.dk/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://ulstudio.dk/ua/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ulstudio.dk/privacy/"/>
+  </url>
+  <url>
+    <loc>https://ulstudio.dk/ua/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://ulstudio.dk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ulstudio.dk/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://ulstudio.dk/ua/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ulstudio.dk/privacy/"/>
+  </url>
+  <url>
     <loc>https://ulstudio.dk/products/</loc>
     <xhtml:link rel="alternate" hreflang="da" href="https://ulstudio.dk/products/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ulstudio.dk/en/products/"/>

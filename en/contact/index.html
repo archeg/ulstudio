@@ -2,7 +2,7 @@
 
 <html lang="en">
     <head>
-    <meta name="ul-build" content="1796333839">
+    <meta name="ul-build" content="1796335626">
     <!-- deploy check 2026-12-03 -->
     <!--====== Required meta tags ======-->
     <meta charset="utf-8" />
@@ -65,7 +65,7 @@
     <link rel="stylesheet" href="/assets/css/nice-select.min.css?v=fa2f2a8532"/>
     <link rel="stylesheet" href="/assets/css/animate.min.css?v=dd5c1b7310"/>
     <link rel="stylesheet" href="/assets/css/slick.min.css?v=3f76335506"/>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=1796333839"/>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=1796335626"/>
 </head>
     <body class="home-one">
         <div class="page-wrapper">
@@ -320,6 +320,7 @@
 					</button>
 				</div>
 				<p class="callback-status" role="status" aria-live="polite"></p>
+				<p class="callback-privacy">When you send the form, we store your name and phone number to call you back. Read more in our <a href="/en/privacy">Privacy policy</a>.</p>
 			</form>
 		</div>
 	</div>
@@ -372,6 +373,13 @@
 			</div>
 			<div class="col-lg-4 col-sm-6">
 				<div class="contact-info-item wow fadeInUp delay-0-6s">
+					<i class="fas fa-envelope"></i>
+					<h4>Email</h4>
+					<p><a href="mailto:ulyana@ulstudio.dk">ulyana@ulstudio.dk</a></p>
+				</div>
+			</div>
+			<div class="col-lg-4 col-sm-6">
+				<div class="contact-info-item wow fadeInUp delay-0-6s">
 					<i class="fa fa-phone-alt"></i>
 					<h4>Call Me Back</h4>
 					<small><b>Can’t reach us right now?</b> Ask us to call you back when we have a moment</small>
@@ -385,11 +393,33 @@
 	</div>
 </section>
 <!-- Contact Information End -->
-<!-- Map Area Start -->
-<div class="contact-page-map wow fadeInUp delay-0-2s mb-50">
-	<iframe src="https://maps.google.com/maps?q=Danmarksgade%2015,%209000%20Aalborg&t=k&z=18&hl=en&output=embed" height="450" style="border:0; width:100%" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<!-- Map Area Start --><div class="contact-page-map wow fadeInUp delay-0-2s mb-50">
+	<div class="map-consent" data-map-src="https://maps.google.com/maps?q=Danmarksgade%2015,%209000%20Aalborg&t=k&z=18&hl=en&output=embed">
+		<div class="map-consent-inner">
+			<i class="fas fa-map-marker-alt"></i>
+			<p class="map-consent-address">Danmarksgade, 15, Aalborg 9000, Denmark</p>
+			<p class="map-consent-text">The map comes from Google Maps. When you show it, your browser sends information to Google.</p>
+			<button type="button" class="theme-btn map-consent-show">Show map</button>
+			<p class="mt-15 mb-0"><a href="https://www.google.com/maps/search/?api=1&query=Danmarksgade+15%2C+9000+Aalborg" target="_blank" rel="noopener">Open in Google Maps <i class="fas fa-external-link-alt"></i></a></p>
+		</div>
+	</div>
 </div>
+<script>
+	document.querySelectorAll('.map-consent-show').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var box = btn.closest('.map-consent');
+			var frame = document.createElement('iframe');
+			frame.src = box.getAttribute('data-map-src');
+			frame.setAttribute('allowfullscreen', '');
+			frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+			frame.style.border = '0';
+			frame.style.width = '100%';
+			box.replaceWith(frame);
+		});
+	});
+</script>
 <!-- Map Area End -->
+
 
 
 
@@ -455,6 +485,12 @@
 								<p><a href="tel:+4523935289">+45 23 93 52 89</a></p>
 							</div>
 						</li>
+						<li>
+							<i class="fas fa-envelope"></i>
+							<div class="info-content">
+								<p><a href="mailto:ulyana@ulstudio.dk">ulyana@ulstudio.dk</a></p>
+							</div>
+						</li>
 						<div class="social-style-one">
 							<a href="https://www.facebook.com/profile.php?id=100063576913343" target="_blank"
 								><i class="fab fa-facebook-f"></i
@@ -478,9 +514,11 @@
 				
 					<li><a href="/en/contact">Contact</a></li>
 				
+					<li><a href="/en/privacy">Privacy policy</a></li>
+				
 				
 			</ul>
-			<p>&copy; 2026 U.L.Studio, All Rights Reserved</p>
+			<p>&copy; 2026 U.L. Studio v/Ulyana Lalak · CVR 40287876 · All Rights Reserved</p>
 		</div>
 	</div>
 </footer>
