@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="dk">
     <head>
-    <meta name="ul-build" content="1796317157">
+    <meta name="ul-build" content="1796317271">
     <!-- deploy check 2026-12-03 -->
     <!--====== Required meta tags ======-->
     <meta charset="utf-8" />
@@ -47,7 +47,7 @@
     <link rel="stylesheet" href="/ulstudio/assets/css/nice-select.min.css?v=fa2f2a8532"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/animate.min.css?v=dd5c1b7310"/>
     <link rel="stylesheet" href="/ulstudio/assets/css/slick.min.css?v=3f76335506"/>
-    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1796317157"/>
+    <link rel="stylesheet" href="/ulstudio/assets/css/styles.css?v=1796317271"/>
 </head>
     <body class="home-one">
         <div class="page-wrapper">
@@ -400,18 +400,25 @@
 
 <style>
 .marquee-wrapper {
+  display: flex;
   overflow: hidden;
   width: 100%;
   background: #f8f9fa;
   padding: 28px 0;
 }
-.marquee-content {
+/* Two identical groups side by side, each moving by its own width: the loop is seamless and each
+   moving layer stays small (one giant ~11,000 px layer did not animate on iPhone Safari). */
+.marquee-group {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  width: max-content;
-  animation: marquee-scroll 40s linear infinite;
+  animation: marquee-scroll 20s linear infinite;
+  will-change: transform;
 }
-.marquee-content:hover { animation-play-state: paused; }
+/* Pause on hover only with a real mouse; on phones a tap would otherwise leave it paused. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrapper:hover .marquee-group { animation-play-state: paused; }
+}
 .marquee-logo {
   width: auto;
   max-width: 220px;
@@ -419,134 +426,81 @@
   margin: 0 45px;
   opacity: .85;
 }
-/* content holds the logo set twice; moving by exactly half makes the loop seamless */
 @keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-100%, 0, 0); }
 }
-@media (prefers-reduced-motion: reduce) { .marquee-content { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-group { animation: none; } }
 </style>
 <div style="height: 2rem"></div>
 <div class="marquee-wrapper">
-  <div class="marquee-content">
+  
+  <div class="marquee-group">
+    
     
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px">
-        
+        <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px">
-        
+        <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px">
-        
+        <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px">
-        
+        <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px">
+      
+        <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px">
+      
+        <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px">
       
     
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
-        
+        <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="" class="marquee-logo" style="height: 34px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
-        
+        <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="" class="marquee-logo" style="height: 38px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
-        
+        <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="" class="marquee-logo" style="height: 70px">
       
-        
-          <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="La Biosthétique" class="marquee-logo" style="height: 34px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="IdHAIR" class="marquee-logo" style="height: 38px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="IdHAIR Hair Paint" class="marquee-logo" style="height: 70px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="Obsessed" class="marquee-logo" style="height: 44px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="Olaplex" class="marquee-logo" style="height: 24px" aria-hidden="true">
-        
-          <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="Raywell" class="marquee-logo" style="height: 40px" aria-hidden="true">
-        
+        <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="" class="marquee-logo" style="height: 44px">
+      
+        <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="" class="marquee-logo" style="height: 24px">
+      
+        <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="" class="marquee-logo" style="height: 40px">
       
     
   </div>
+  
+  <div class="marquee-group" aria-hidden="true">
+    
+    
+      
+        <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="" class="marquee-logo" style="height: 34px">
+      
+        <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="" class="marquee-logo" style="height: 38px">
+      
+        <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="" class="marquee-logo" style="height: 70px">
+      
+        <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="" class="marquee-logo" style="height: 44px">
+      
+        <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="" class="marquee-logo" style="height: 24px">
+      
+        <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="" class="marquee-logo" style="height: 40px">
+      
+    
+      
+        <img src="/ulstudio/assets/images/brands/labiosthetique.svg?v=08c2c16f5b" alt="" class="marquee-logo" style="height: 34px">
+      
+        <img src="/ulstudio/assets/images/brands/idhair.png?v=ddbe4ccbee" alt="" class="marquee-logo" style="height: 38px">
+      
+        <img src="/ulstudio/assets/images/brands/idhair-hairpaint.png?v=4d8871b606" alt="" class="marquee-logo" style="height: 70px">
+      
+        <img src="/ulstudio/assets/images/brands/obsessed.png?v=29055ea592" alt="" class="marquee-logo" style="height: 44px">
+      
+        <img src="/ulstudio/assets/images/brands/olaplex.svg?v=455cb8f1b1" alt="" class="marquee-logo" style="height: 24px">
+      
+        <img src="/ulstudio/assets/images/brands/raywell.svg?v=c8b2a1f49c" alt="" class="marquee-logo" style="height: 40px">
+      
+    
+  </div>
+  
 </div>
 
 <!-- Category Section Start -->
